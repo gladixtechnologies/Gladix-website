@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GLADIX — Building Technology. Empowering Possibilities. Shaping the Future.</title>
+<meta name="description" content="GLADIX is an emerging technology venture in Imo State, Nigeria, building websites, WhatsApp automation and AI tools for businesses.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<style>
+:root{--bg:#FFFFFF;--bg2:#F1F4F9;--ink:#07152E;--mute:#4A5568;--line:#D9DFE8;--blue:#006BFF;--cyan:#00B8F4;--card:#FFFFFF;--hero:#07152E;--heroink:#FFFFFF;--herome:#BFC7D5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07152E;--bg2:#0B1E40;--ink:#F2F5FA;--mute:#BFC7D5;--line:#1B3158;--card:#0E2349;--hero:#050F22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07152E;--bg2:#0B1E40;--ink:#F2F5FA;--mute:#BFC7D5;--line:#1B3158;--card:#0E2349;--hero:#050F22;color-scheme:dark}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,Arial,sans-serif}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--hero);border-bottom:1px solid #1B3158}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:700 20px Sora,Arial,sans-serif;letter-spacing:.14em}
+.brand svg{width:34px;height:34px;border-radius:8px}
+nav a{color:var(--herome);text-decoration:none;font-size:14px;margin-left:20px}
+nav a:hover{color:#fff}
+@media(max-width:720px){nav a:not(.cta){display:none}}
+.cta{background:var(--blue);color:#fff;padding:9px 16px;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px;display:inline-block}
+.cta.o{background:transparent;border:1px solid #3A5688;color:#fff;margin-left:10px}
+.hero{background:radial-gradient(900px 400px at 85% -10%,#0F3A86 0%,transparent 60%),var(--hero);color:var(--heroink);padding:84px 0 92px}
+.eyebrow{font:600 12px Inter,Arial,sans-serif;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+h1,h2,h3{font-family:Sora,Arial,sans-serif;line-height:1.15;margin:0}
+.hero h1{font-size:clamp(34px,6vw,60px);margin:14px 0 18px;max-width:14em}
+.hero p{max-width:36em;color:var(--herome);font-size:18px;margin:0 0 28px}
+section{padding:72px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(26px,4vw,36px);margin:10px 0 14px}
+.lead{max-width:40em;color:var(--mute)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px;padding:24px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p,.card li{color:var(--mute);font-size:15px}
+.card ul{padding-left:18px;margin:10px 0 0}
+.tag{display:inline-block;font:600 11px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.note{border-left:4px solid var(--blue);background:var(--card);padding:16px 20px;border-radius:0 10px 10px 0;margin-top:26px;color:var(--mute);font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 20px 62px;position:relative;color:var(--mute);font-size:15px}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font:700 15px Sora,Arial,sans-serif;display:grid;place-items:center}
+.steps b{display:block;color:var(--ink);font-family:Sora,Arial,sans-serif;font-size:16px;margin-bottom:2px}
+.contact a.big{display:block;font:600 20px Sora,Arial,sans-serif;margin:6px 0;word-break:break-word;color:var(--blue)}
+footer{background:var(--hero);color:var(--herome);padding:44px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer .brand{margin-bottom:12px}
+footer p{margin:6px 0;max-width:46em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gx" viewBox="0 0 200 200"><defs>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#BFC7D5"/><stop offset="1" stop-color="#8D97A8"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00B8F4"/><stop offset=".5" stop-color="#006BFF"/><stop offset="1" stop-color="#0048B8"/></linearGradient>
+</defs><rect width="200" height="200" rx="36" fill="#07152E"/><g transform="translate(8.0 8.0) scale(0.92)"><g>
+<path d="M22 142C6 104 20 62 62 36C98 14 150 12 184 34C146 26 108 36 78 62C48 88 34 118 40 148Z" fill="url(#gs)"/>
+<path d="M34 156C60 178 108 182 146 156C182 130 200 84 190 48C186 86 164 124 130 142C98 158 62 158 34 156Z" fill="url(#gb)"/>
+<g transform="translate(76 66) skewX(-10) scale(.74)">
+<path d="M30 0H100V22H34V78H76V46H100V100H24L0 76V24Z" fill="url(#gs)"/>
+<path d="M46 40H108L94 62H34Z" fill="url(#gb)"/>
+</g></g></g></symbol></svg>
+<header><div class="w nav"><a class="brand" href="#top" aria-label="GLADIX home"><svg><use href="#gx"/></svg>GLADIX</a>
+<nav><a href="#about">About</a><a href="#services">Services</a><a href="#divisions">Divisions</a><a href="#work">Work</a><a class="cta" href="#contact">Contact</a></nav></div></header>
+<main id="top">
+<div class="hero"><div class="w">
+<div class="eyebrow">Technology venture · Imo State, Nigeria</div>
+<h1>Practical technology for growing businesses.</h1>
+<p>GLADIX builds websites, WhatsApp order systems and AI automation that help small businesses look professional, answer customers faster and keep better records.</p>
+<a class="cta" href="#contact">Start a project</a><a class="cta o" href="#services">See what we build</a>
+</div></div>
+
+<section id="about"><div class="w">
+<div class="eyebrow">About GLADIX</div>
+<h2>Founded in Nigeria. Built for the long term.</h2>
+<p class="lead">GLADIX is an emerging technology venture founded in 2026 by Oluchukwu Prosper Chima. The name honours his mother, Gladys. Our ambition is to grow into an internationally competitive technology company, one useful product and one satisfied customer at a time.</p>
+<div class="grid">
+<div class="card"><span class="tag">Our mission</span><p>To identify meaningful problems and build accessible, reliable and innovative technology solutions through software engineering, artificial intelligence and automation.</p></div>
+<div class="card"><span class="tag">Our values</span><p>Innovation, excellence, reliability, accessibility, impact and integrity. We would rather do fewer things well than promise everything.</p></div>
+<div class="card"><span class="tag">Where we are today</span><p>GLADIX is a pre-registration venture. We are starting small, working directly with a few businesses and building our portfolio honestly.</p></div>
+</div></div></section>
+
+<section id="services" class="alt"><div class="w">
+<div class="eyebrow">Services</div>
+<h2>What we can build for you today</h2>
+<p class="lead">Simple, affordable and clear. You know what you are getting, what it costs and when it will be ready.</p>
+<div class="grid">
+<div class="card"><span class="tag">Websites</span><h3>Business websites</h3><p>A fast, mobile-friendly website with your services, contact details and a WhatsApp button, so customers can reach you in one tap.</p></div>
+<div class="card"><span class="tag">Automation</span><h3>WhatsApp order and enquiry systems</h3><p>Catalogue setup, automatic replies and order capture into a simple record the owner can read, so fewer messages are missed.</p></div>
+<div class="card"><span class="tag">Custom software</span><h3>Web and mobile applications</h3><p>Business tools and apps built around how your team really works. Larger builds begin with a short planning conversation.</p></div>
+<div class="card"><span class="tag">AI</span><h3>AI tools and chatbots</h3><p>Practical AI for support, data handling and routine tasks, used where it saves real time and not for show.</p></div>
+</div></div></section>
+
+<section id="divisions"><div class="w">
+<div class="eyebrow">Technology divisions</div>
+<h2>Where GLADIX is heading</h2>
+<p class="lead">These three divisions describe our planned structure. They are areas of future development, not departments with existing staff.</p>
+<div class="grid">
+<div class="card"><h3>Software &amp; Product Development</h3><ul><li>Web and mobile applications</li><li>Business management systems</li><li>SaaS products</li></ul></div>
+<div class="card"><h3>Artificial Intelligence &amp; Automation</h3><ul><li>AI assistants</li><li>Business process automation</li><li>Workflow automation</li></ul></div>
+<div class="card"><h3>Technology Infrastructure</h3><ul><li>APIs and databases</li><li>Cloud and system integration</li><li>Cybersecurity</li></ul></div>
+</div></div></section>
+
+<section id="work" class="alt"><div class="w">
+<div class="eyebrow">Products &amp; projects</div>
+<h2>Our portfolio is just beginning</h2>
+<p class="lead">We have no finished client projects to show yet, and we will not pretend otherwise. Our first pilot projects will appear here, with the client’s permission.</p>
+<ol class="steps">
+<li><b>Understand</b>We listen to how your business works and what is slowing it down.</li>
+<li><b>Build</b>We deliver a focused first version quickly, in clear stages.</li>
+<li><b>Support</b>We help you use it, then improve it from real feedback.</li>
+</ol>
+<div class="note">Our own products will grow out of problems we see repeatedly in client work. Nothing is launched until it is ready.</div>
+</div></section>
+
+<section id="contact" class="contact"><div class="w">
+<div class="eyebrow">Contact</div>
+<h2>Tell us what you need</h2>
+<p class="lead">Send a short message about your business and what you would like to build. We will reply with honest advice and a clear quote.</p>
+<a class="big" href="mailto:gladixtechnologies@gmail.com">gladixtechnologies@gmail.com</a>
+<a class="big" href="https://wa.me/2348107416870">WhatsApp: +234 810 741 6870</a>
+<p class="lead" style="margin-top:14px">Imo State, Nigeria</p>
+</div></section>
+</main>
+<footer><div class="w">
+<a class="brand" href="#top"><svg><use href="#gx"/></svg>GLADIX</a>
+<p>Building Technology. Empowering Possibilities. Shaping the Future.</p>
+<p>GLADIX is a pre-registration technology venture based in Imo State, Nigeria. It is not yet a registered company.</p>
+<p>© 2026 GLADIX. Founder: Oluchukwu Prosper Chima.</p>
+</div></footer>
+</body>
+</html>
