@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mama Nkechi’s Kitchen — Demo website by GLADIX</title>
+<style>
+:root{--bg:#FFF4E0;--card:#FFFFFF;--ink:#2B1A0E;--mute:#7A5B3F;--or:#E8590C;--yl:#FFC53D;--line:#EBCFA3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C130C;--card:#2A1D12;--ink:#FFF1DC;--mute:#D3B58E;--line:#4A3523}}
+:root[data-theme="dark"]{--bg:#1C130C;--card:#2A1D12;--ink:#FFF1DC;--mute:#D3B58E;--line:#4A3523}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Trebuchet MS",Arial,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.demo{background:#07152E;color:#fff;font:600 12px/1.4 Arial,sans-serif;text-align:center;padding:8px 12px}
+.top{background:var(--or);color:#fff;padding:22px 20px 26px;text-align:center}
+.top h1{margin:0;font-size:clamp(26px,6vw,40px);font-weight:900;letter-spacing:-.01em}
+.top p{margin:6px 0 0;opacity:.95}
+.ems{font-size:34px;letter-spacing:8px;margin-bottom:6px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:4;border-bottom:2px solid var(--line)}
+.tab{flex:none;border:2px solid var(--or);background:transparent;color:var(--or);padding:8px 16px;border-radius:99px;font:800 14px "Trebuchet MS",Arial,sans-serif;cursor:pointer}
+.tab.on{background:var(--or);color:#fff}
+.menu{max-width:720px;margin:0 auto;padding:10px 16px}
+.cat{font-size:22px;font-weight:900;color:var(--or);margin:20px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.it{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:2px dotted var(--line)}
+.em{font-size:34px;width:52px;height:52px;display:grid;place-items:center;background:var(--yl);border-radius:14px;flex:none}
+.inf{flex:1}.inf b{display:block;font-size:17px}.inf span{color:var(--mute);font-size:14px}
+.pr{font-weight:900;color:var(--or);white-space:nowrap}
+.qt{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qt button{width:34px;height:34px;border-radius:50%;border:0;background:var(--or);color:#fff;font:900 20px Arial;cursor:pointer}
+.qt button.m{background:var(--line);color:var(--ink)}
+.qt i{font-style:normal;font-weight:900;min-width:16px;text-align:center}
+.bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;z-index:6;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.bar button{background:var(--or);color:#fff;border:0;border-radius:12px;padding:11px 16px;font:900 15px "Trebuchet MS",Arial,sans-serif;cursor:pointer}
+.co{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9;align-items:center;justify-content:center;padding:16px}
+.co.on{display:flex}
+.bx{background:var(--card);border-radius:18px;padding:20px;width:100%;max-width:440px;max-height:90%;overflow:auto}
+.bx h2{margin:0 0 8px;color:var(--or)}
+.l{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted var(--line);font-size:15px}
+input{width:100%;padding:12px;margin:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.bt{background:var(--or);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:900 15px "Trebuchet MS",Arial,sans-serif;cursor:pointer}
+.bt.g{background:var(--line);color:var(--ink)}
+footer{text-align:center;color:var(--mute);font:13px Arial,sans-serif;padding:24px 20px}
+</style>
+</head>
+<body>
+<div class="demo">DEMO — a sample website made by GLADIX. Not a real business.</div>
+<div class="top"><div class="ems" aria-hidden="true">🍛🍲🥤</div><h1>Mama Nkechi’s Kitchen</h1><p>Hot, home-style Nigerian meals. Pick your food, tap order, we confirm on WhatsApp.</p></div>
+<div class="tabs" id="tabs"></div>
+<div class="menu" id="menu"></div>
+<footer>Sample business in Owerri, Imo State, for demonstration. Demo built by <a style="color:var(--or)" href="https://gladixtechnologies.github.io/Gladix-website/">GLADIX</a>. Want one like this? WhatsApp +234 810 741 6870.</footer>
+<div class="bar"><span id="sum">Nothing yet</span><button id="open" type="button">Checkout</button></div>
+<div class="co" id="co"><div class="bx"><h2>Your order</h2><div id="ls"></div><p id="tt" style="font-weight:900"></p><input id="nm" placeholder="Your name"><input id="ex" placeholder="Delivery address and time"><div style="display:flex;gap:10px"><button class="bt" id="go" type="button">Send on WhatsApp</button><button class="bt g" id="cl" type="button">Back</button></div></div></div>
+<script>
+var WA="2348107416870",C=["Mains","Soups","Drinks","Party"],I=[[0,"🍛","Jollof Rice and Chicken","Smoky party jollof with chicken",4500],[0,"🍚","Fried Rice and Fish","Mixed veg, grilled fish",4800],[1,"🥣","Egusi and Pounded Yam","Rich egusi with assorted meat",5000],[1,"🍲","Pepper Soup","Hot goat meat or fish",3500],[2,"🥤","Zobo Drink","Chilled hibiscus, one bottle",1000],[2,"🥛","Chapman","Fruity and fizzy, one glass",1500],[3,"🎉","Party Pack (serves 10)","Jollof, fried rice, chicken, plantain",45000]],q={},cur=-1;
+function f(n){return "₦"+n.toLocaleString("en-NG")}
+var T=document.getElementById("tabs");
+["All"].concat(C).forEach(function(n,i){var b=document.createElement("button");b.className="tab"+(i===0?" on":"");b.textContent=n;b.onclick=function(){cur=i-1;[].forEach.call(T.children,function(x,j){x.classList.toggle("on",j===i)});draw()};T.appendChild(b)});
+function draw(){var h="";C.forEach(function(n,ci){if(cur>=0&&cur!==ci)return;h+='<div class="cat">'+n+'</div>';I.forEach(function(x,i){if(x[0]!==ci)return;h+='<div class="it"><div class="em">'+x[1]+'</div><div class="inf"><b>'+x[2]+'</b><span>'+x[3]+'</span><div class="qt"><button class="m" data-i="'+i+'" data-d="-1" type="button" aria-label="Less">−</button><i>'+(q[i]||0)+'</i><button data-i="'+i+'" data-d="1" type="button" aria-label="More">+</button></div></div><div class="pr">'+f(x[4])+'</div></div>'})});document.getElementById("menu").innerHTML=h;sum()}
+document.getElementById("menu").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=b.dataset.i;q[i]=Math.max(0,(q[i]||0)+ +b.dataset.d);draw()});
+function sum(){var n=0,t=0;for(var i in q){n+=q[i];t+=q[i]*I[i][4]}document.getElementById("sum").textContent=n?n+" item"+(n>1?"s":"")+" · "+f(t):"Nothing yet"}
+var co=document.getElementById("co");
+document.getElementById("open").onclick=function(){var h="",t=0;for(var i in q){if(q[i]){h+='<div class="l"><span>'+q[i]+' × '+I[i][2]+'</span><span>'+f(q[i]*I[i][4])+'</span></div>';t+=q[i]*I[i][4]}}document.getElementById("ls").innerHTML=h||'<p>Nothing added yet.</p>';document.getElementById("tt").textContent=t?"Total: "+f(t):"";co.classList.add("on")};
+document.getElementById("cl").onclick=function(){co.classList.remove("on")};
+document.getElementById("go").onclick=function(){var m="Hello, this is "+(document.getElementById("nm").value||"a customer")+". I would like to order:\n",t=0,n=0;for(var i in q){if(q[i]){n++;t+=q[i]*I[i][4];m+="- "+q[i]+" x "+I[i][2]+" ("+f(q[i]*I[i][4])+")\n"}}if(!n){document.getElementById("tt").textContent="Please add something first.";return}m+="Total: "+f(t)+"\n";var x=document.getElementById("ex").value;if(x)m+="Address and time: "+x+"\n";window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")};
+draw();
+</script>
+</body>
+</html>

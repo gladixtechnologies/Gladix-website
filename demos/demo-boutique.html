@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adaeze Styles — Demo website by GLADIX</title>
+<style>
+:root{--bg:#0D0D0F;--ink:#F4EFE6;--mute:#A8A196;--gold:#C9A24B;--line:#2A2A2E;--panel:#17171A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#FAF6EE;--ink:#17140F;--mute:#6B6458;--gold:#8A6A1F;--line:#E4DACA;--panel:#F0E8D8}}
+:root[data-theme="light"]{--bg:#FAF6EE;--ink:#17140F;--mute:#6B6458;--gold:#8A6A1F;--line:#E4DACA;--panel:#F0E8D8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 Georgia,"Times New Roman",serif;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.demo{background:#07152E;color:#fff;font:600 12px/1.4 Arial,sans-serif;text-align:center;padding:8px 12px}
+header{text-align:center;padding:30px 20px 18px;border-bottom:1px solid var(--line)}
+.lg{font-size:26px;letter-spacing:.42em;text-transform:uppercase;margin:0}
+.sm{font:12px Arial,sans-serif;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-top:6px}
+.hero{padding:70px 22px 60px;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(44px,11vw,96px);line-height:.98;font-weight:400;font-style:italic;margin:0 0 22px}
+.hero p{max-width:30em;color:var(--mute);font-size:18px}
+.rule{width:64px;height:2px;background:var(--gold);margin:22px 0}
+.row{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);max-width:960px;margin:0 auto}
+.pic{background:var(--panel);display:grid;place-items:center;font-size:110px;min-height:230px}
+.txt{padding:28px 24px;display:flex;flex-direction:column;justify-content:center}
+.no{font:12px Arial,sans-serif;letter-spacing:.3em;color:var(--gold)}
+.txt h2{font-weight:400;font-size:30px;margin:6px 0}
+.txt p{color:var(--mute);margin:0 0 14px}
+.pr{font:700 18px Arial,sans-serif;margin-bottom:14px}
+.b{background:transparent;color:var(--ink);border:1px solid var(--gold);padding:11px 20px;font:600 13px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;align-self:flex-start}
+.b:hover{background:var(--gold);color:#111}
+@media(min-width:720px){.row{grid-template-columns:1fr 1fr}.row:nth-child(even) .pic{order:2}}
+.note{max-width:900px;margin:0 auto;padding:46px 22px;color:var(--mute);border-top:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--gold);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;font:600 15px Arial,sans-serif;z-index:5}
+.bar .b{align-self:auto;background:var(--gold);color:#111}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.in{background:var(--bg);width:100%;max-height:85%;overflow:auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--gold)}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font:15px Arial,sans-serif}
+.ln button{background:none;border:1px solid var(--line);color:var(--ink);width:30px;cursor:pointer}
+input{width:100%;padding:12px;margin:8px 0;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:16px}
+footer{text-align:center;color:var(--mute);font:13px Arial,sans-serif;padding:0 20px 30px}
+</style>
+</head>
+<body>
+<div class="demo">DEMO — a sample website made by GLADIX. Not a real business.</div>
+<header><p class="lg">Adaeze</p><div class="sm">Styles · Owerri</div></header>
+<section class="hero"><h1>Dressed in<br>African pride.</h1><div class="rule"></div><p>Ankara dresses, senator sets and accessories, cut to your measurements. Choose a piece and send your order on WhatsApp.</p></section>
+<main id="list"></main>
+<section class="note"><b style="color:var(--ink)">Made to measure.</b> Send your size with your order. Pickup in Owerri or courier delivery across Nigeria. We confirm every order on WhatsApp before you pay.</section>
+<footer>Sample business for demonstration. Demo built by <a style="color:var(--gold)" href="https://gladixtechnologies.github.io/Gladix-website/">GLADIX</a>. Want one like this? WhatsApp +234 810 741 6870.</footer>
+<div class="bar"><span id="sum">Your order is empty</span><button class="b" id="open" type="button">View order</button></div>
+<div class="sheet" id="sh"><div class="in"><h2 style="font-weight:400;margin:0 0 8px">Your order</h2><div id="ln"></div><p id="tt" style="font:700 17px Arial,sans-serif"></p><input id="nm" placeholder="Your name"><input id="ex" placeholder="Your size and delivery address"><div style="display:flex;gap:10px;margin-top:8px"><button class="b" id="go" type="button" style="background:var(--gold);color:#111">Send on WhatsApp</button><button class="b" id="cl" type="button">Close</button></div></div></div>
+<script>
+var WA="2348107416870",I=[["👗","Ankara Wrap Dress","Bright print, made to your size.",18500],["🧥","Senator Set","Premium fabric, tailored fit.",32000],["👜","Leather Tote Bag","Handmade, roomy and light.",15000],["💍","Gele and Accessories Set","A matching set for events.",9500]],c={};
+function f(n){return "₦"+n.toLocaleString("en-NG")}
+var L=document.getElementById("list");
+I.forEach(function(x,i){var d=document.createElement("article");d.className="row";d.innerHTML='<div class="pic">'+x[0]+'</div><div class="txt"><span class="no">0'+(i+1)+'</span><h2>'+x[1]+'</h2><p>'+x[2]+'</p><div class="pr">'+f(x[3])+'</div><button class="b" data-i="'+i+'" type="button">Add to order</button></div>';L.appendChild(d)});
+L.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=b.dataset.i;c[i]=(c[i]||0)+1;d()});
+document.getElementById("ln").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=b.dataset.i;if(--c[i]<=0)delete c[i];d()});
+function d(){var k=Object.keys(c),t=0,n=0,h="";k.forEach(function(i){t+=I[i][3]*c[i];n+=c[i];h+='<div class="ln"><span>'+c[i]+' × '+I[i][1]+' — '+f(I[i][3]*c[i])+'</span><button data-i="'+i+'" type="button" aria-label="Remove one">−</button></div>'});
+document.getElementById("sum").textContent=n?n+" item"+(n>1?"s":"")+" · "+f(t):"Your order is empty";document.getElementById("ln").innerHTML=h||'<p style="color:var(--mute)">Nothing added yet.</p>';document.getElementById("tt").textContent=n?"Total: "+f(t):""}
+d();
+var sh=document.getElementById("sh");document.getElementById("open").onclick=function(){sh.classList.add("on")};document.getElementById("cl").onclick=function(){sh.classList.remove("on")};
+document.getElementById("go").onclick=function(){var k=Object.keys(c);if(!k.length){document.getElementById("tt").textContent="Please add an item first.";return}
+var m="Hello, this is "+(document.getElementById("nm").value||"a customer")+". I would like to order:\n",t=0;k.forEach(function(i){t+=I[i][3]*c[i];m+="- "+c[i]+" x "+I[i][1]+" ("+f(I[i][3]*c[i])+")\n"});m+="Total: "+f(t)+"\n";var x=document.getElementById("ex").value;if(x)m+="Size and address: "+x+"\n";
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")};
+</script>
+</body>
+</html>
