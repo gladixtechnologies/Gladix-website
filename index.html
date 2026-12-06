@@ -36,6 +36,8 @@ h2{font-size:clamp(26px,4vw,36px);margin:10px 0 14px}
 .lead{max-width:40em;color:var(--mute)}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:30px}
 .card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px;padding:24px}
+a.card{display:block;text-decoration:none;color:inherit}
+a.card:hover{border-top-color:var(--cyan)}
 .card h3{font-size:19px;margin-bottom:8px}
 .card p,.card li{color:var(--mute);font-size:15px}
 .card ul{padding-left:18px;margin:10px 0 0}
@@ -106,7 +108,12 @@ footer p{margin:6px 0;max-width:46em}
 <section id="work" class="alt"><div class="w">
 <div class="eyebrow">Products &amp; projects</div>
 <h2>Our portfolio is just beginning</h2>
-<p class="lead">We have no finished client projects to show yet, and we will not pretend otherwise. Our first pilot projects will appear here, with the client’s permission.</p>
+<p class="lead">We have no finished client projects to show yet, and we will not pretend otherwise. Our first pilot projects will appear here, with the client’s permission. Meanwhile, here are three sample websites we built to show what is possible. They use invented businesses and are not client work.</p>
+<div class="grid">
+<a class="card" href="demos/demo-boutique.html"><span class="tag">Sample site</span><h3>Fashion boutique</h3><p>A lookbook-style online store where customers build an order and send it on WhatsApp.</p></a>
+<a class="card" href="demos/demo-kitchen.html"><span class="tag">Sample site</span><h3>Restaurant menu</h3><p>A menu board with categories, quantity buttons and one-tap WhatsApp ordering.</p></a>
+<a class="card" href="demos/demo-events.html"><span class="tag">Sample site</span><h3>Event planner</h3><p>A professional site with a quote request form that opens a ready-written WhatsApp message.</p></a>
+</div>
 <ol class="steps">
 <li><b>Understand</b>We listen to how your business works and what is slowing it down.</li>
 <li><b>Build</b>We deliver a focused first version quickly, in clear stages.</li>
